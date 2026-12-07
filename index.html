@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Palma Contigo - Plataforma Digital de Salud</title>
+    <style>
+        :root {
+            --bg-dominant: #F8EED7;
+            --primary-secondary: #1A7F5A;
+            --accent-color: #F4C430;
+            --text-color: #2C3E50;
+            --white: #FFFFFF;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-dominant); color: var(--text-color); line-height: 1.6; padding: 20px; }
+        header { text-align: center; margin-bottom: 20px; background-color: var(--primary-secondary); color: var(--white); padding: 15px; border-radius: 8px; }
+        .nav-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .nav-tabs button { background-color: var(--white); border: 2px solid var(--primary-secondary); padding: 10px 20px; cursor: pointer; font-weight: bold; border-radius: 5px; transition: 0.3s; }
+        .nav-tabs button.active { background-color: var(--primary-secondary); color: var(--white); }
+        .interface-container { display: none; background: var(--white); padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+        .interface-container.active { display: block; }
+        h2 { color: var(--primary-secondary); margin-bottom: 15px; }
+        .btn-action { background-color: var(--accent-color); color: var(--text-color); border: none; padding: 12px 20px; font-weight: bold; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 15px; font-size: 1rem; }
+        .btn-action:hover { opacity: 0.9; }
+        .card { background: #fdfbf7; border: 1px solid #e0d5be; padding: 15px; border-radius: 6px; margin-bottom: 15px; }
+        label { display: block; margin-top: 10px; font-weight: 500; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ricardo Palma Contigo</h1>
+        <p>Tu salud integrada, segura y accesible</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(0)">Segmento 1: Profesional</button>
+        <button class="tab-btn" onclick="switchTab(1)">Segmento 2: Adulto Mayor</button>
+        <button class="tab-btn" onclick="switchTab(2)">Segmento 3: Cuidador Familiar</button>
+    </div>
+
+    <div class="interface-container active" id="interface-1">
+        <h2>Buscador Rápido de Especialistas</h2>
+        <p>Encuentra médicos con disponibilidad compatible con tus horarios laborales.</p>
+        <label for="especialidad">Especialidad médica:</label>
+        <select id="especialidad">
+            <option>Cardiología (Disponibles hoy 19:00 hrs)</option>
+            <option>Medicina General (Disponibles inmediato)</option>
+            <option>Pediatría</option>
+        </select>
+        <label for="seguro">Mi Seguro / EPS:</label>
+        <input type="text" value="Pacífico EPS - Plan Premium" readonly>
+        <div class="card" style="margin-top: 15px;">
+            <strong>Dr. Carlos Mendoza</strong> - Cardiología<br>
+            <small>📍 Sede San Borja | 🕒 Horario compatible encontrado: 20:00 h</small>
+        </div>
+        <button class="btn-action" onclick="alert('Cita reservada y sincronizada con éxito.')">Reservar Cita en 1 Click</button>
+    </div>
+
+    <div class="interface-container" id="interface-2">
+        <h2>Panel de Asistencia Accesible</h2>
+        <p>Interfaz simplificada de gran tamaño y alto contraste para facilitar tus trámites.</p>
+        <div class="card" style="font-size: 1.2rem; text-align: center; background: #e8f5e9;">
+            <p><strong>¿Necesitas ayuda con tus medicamentos o citas?</strong></p>
+            <p style="font-size: 0.9rem; color: #555; margin-top: 5px;">Un asistente humano está listo para guiarte paso a paso.</p>
+        </div>
+        <button class="btn-action" style="background-color: var(--primary-secondary); color: white;" onclick="alert('Conectando con un asesor humano...')">📞 Llamar a Asistente Humano</button>
+        <button class="btn-action" onclick="alert('Mostrando requisitos detallados en audio y texto grande.')">Ver Requisitos de Mis Citas</button>
+    </div>
+
+    <div class="interface-container" id="interface-3">
+        <h2>Gestión de Perfiles Familiares</h2>
+        <p>Administra las atenciones y presupuestos de tus dependientes desde un solo lugar.</p>
+        <label for="familiar">Seleccionar Familiar:</label>
+        <select id="familiar">
+            <option>Mateo Negrón (Hijo - 8 años)</option>
+            <option>Rosa Muñoz (Madre - 68 años)</option>
+        </select>
+        <div class="card">
+            <strong>Resumen de Costos y Cobertura:</strong>
+            <p>Consulta Pediátrica: S/. 150.00</p>
+            <p>Cobertura EPS (80%): -S/. 120.00</p>
+            <p style="color: var(--primary-secondary); font-weight: bold; margin-top: 5px;">Copago Final: S/. 30.00</p>
+        </div>
+        <button class="btn-action" onclick="alert('Pago y validación procesados correctamente para el familiar seleccionado.')">Confirmar y Pagar de Forma Segura</button>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            const containers = document.querySelectorAll('.interface-container');
+            const buttons = document.querySelectorAll('.tab-btn');
+            containers.forEach((c, i) => {
+                c.classList.toggle('active', i === index);
+                buttons[i].classList.toggle('active', i === index);
+            });
+        }
+    </script>
+</body>
+</html>
